@@ -1,0 +1,113 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="hogarAnimalia.MasterPages.Site" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hogar Animalia - Sistema de Adopción de Mascotas</title>
+    
+    <!-- Favicons -->
+    <link href="~/Imagenes/img/favicon.png" rel="icon" runat="server" />
+    <link href="~/Imagenes/img/apple-touch-icon.png" rel="apple-touch-icon" runat="server" />
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+
+    <!-- Vendor CSS Files - Archivos Locales -->
+    <link runat="server" href="~/Estilos/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link runat="server" href="~/Estilos/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+    <link runat="server" href="~/Estilos/vendor/aos/aos.css" rel="stylesheet" />
+    <link runat="server" href="~/Estilos/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+    <link runat="server" href="~/Estilos/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+
+    <!-- Main CSS File -->
+    <link runat="server" href="~/Estilos/css/main.css" rel="stylesheet" />
+
+    <!-- Estilos personalizados para imagen de fondo -->
+    <style>
+        body.fondo-pagina {
+            background-image: url('<%= ResolveUrl("~/Imagenes/img/hero-carousel/portada2.jpg") %>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        /* Overlay oscuro opcional para mejorar legibilidad del texto */
+        body.fondo-pagina::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        /* Asegurar que el contenido esté sobre la imagen */
+        body.fondo-pagina .main {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body class="index-page fondo-pagina">
+
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <!-- Header -->
+        <header id="header" runat="server" class="header d-flex align-items-center fixed-top">
+            <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+                
+                <a runat="server" href="~/Presentacion/Default.aspx" class="logo d-flex align-items-center">
+                    <!-- <img src="~/Imagenes/img/logo.png" alt="Hogar Animalia" runat="server" /> -->
+                    <h1 class="sitename">Hogar Animalia</h1>
+                </a>
+
+                <nav id="navmenu" runat="server" class="navmenu">
+                    <ul id="navmenuList" runat="server">
+                        <!-- Los menús se cargarán dinámicamente aquí -->
+                        <li><a runat="server" href="~/Presentacion/Default.aspx" class="active">HOME</a></li>
+                        <li><a runat="server" href="~/Presentacion/Default.aspx#about">ABOUT</a></li>
+                        <li><a runat="server" href="~/Presentacion/Default.aspx#services">SERVICES</a></li>
+                        <li><a runat="server" href="~/Presentacion/Default.aspx#portfolio">PORTFOLIO</a></li>
+                        <li><a runat="server" href="~/Presentacion/Default.aspx#team">TEAM</a></li>
+                        <li><a runat="server" href="~/Presentacion/Login.aspx">LOGIN</a></li>
+                        <li><a runat="server" href="~/Presentacion/Default.aspx#contact">CONTACT</a></li>
+                    </ul>
+                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+                </nav>
+
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main" runat="server" class="main" style="padding-top: 80px;">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+    </form>
+
+    <!-- Vendor JS Files - Archivos Locales -->
+    <script src="<%= ResolveUrl("~/Scripts/vendor/bootstrap/js/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/vendor/aos/aos.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/vendor/purecounter/purecounter_vanilla.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/vendor/glightbox/js/glightbox.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/vendor/imagesloaded/imagesloaded.pkgd.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/vendor/isotope-layout/isotope.pkgd.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/vendor/swiper/swiper-bundle.min.js") %>"></script>
+
+    <!-- Main JS File -->
+    <script src="<%= ResolveUrl("~/Scripts/js/main.js") %>"></script>
+
+</body>
+</html>

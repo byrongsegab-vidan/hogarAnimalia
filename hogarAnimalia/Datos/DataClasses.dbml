@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="GestionAdopcionMascotas" EntityNamespace="hogarAnimalia.Datos" ContextNamespace="hogarAnimalia.Datos" Class="DataClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.AdopcionFinal" Member="AdopcionFinals">
+    <Type Name="AdopcionFinal">
+      <Column Name="idAdopcion" Member="IdAdopcion" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idSolicitud" Member="IdSolicitud" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="resultadoFinal" Member="ResultadoFinal" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="motivoDecision" Member="MotivoDecision" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="notificadoPorCorreo" Member="NotificadoPorCorreo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="fechaDecision" Member="FechaDecision" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="fechaEntrega" Member="FechaEntrega" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="urlActaEntrega" Member="UrlActaEntrega" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="FK__AdopcionF__idSol__01142BA1" Member="SolicitudAdopcion" ThisKey="IdSolicitud" OtherKey="IdSolicitud" Type="SolicitudAdopcion" IsForeignKey="true" />
+      <Association Name="FK__Seguimien__idAdo__02084FDA" Member="Seguimientos" ThisKey="IdAdopcion" OtherKey="IdAdopcion" Type="Seguimiento" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AgendaSanitaria" Member="AgendaSanitarias">
+    <Type Name="AgendaSanitaria">
+      <Column Name="idAgenda" Member="IdAgenda" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idMascota" Member="IdMascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="tipoProcedimiento" Member="TipoProcedimiento" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="fechaProgramada" Member="FechaProgramada" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="estado" Member="Estado" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="autorizacionRequerida" Member="AutorizacionRequerida" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="FK__AgendaSan__idMas__7A672E12" Member="Mascota" ThisKey="IdMascota" OtherKey="IdMascota" Type="Mascota" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Auditoria" Member="Auditorias">
+    <Type Name="Auditoria">
+      <Column Name="idAuditoria" Member="IdAuditoria" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idUsuario" Member="IdUsuario" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="accion" Member="Accion" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="tablaAfectada" Member="TablaAfectada" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="idRegistroAfectado" Member="IdRegistroAfectado" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="datosAnteriores" Member="DatosAnteriores" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="datosNuevos" Member="DatosNuevos" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="fecha" Member="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ipOrigen" Member="IpOrigen" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="FK__Auditoria__idUsu__76969D2E" Member="Usuario" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="Usuario" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DocumentoAdoptante" Member="DocumentoAdoptantes">
+    <Type Name="DocumentoAdoptante">
+      <Column Name="idDocumento" Member="IdDocumento" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idUsuario" Member="IdUsuario" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="tipoDocumento" Member="TipoDocumento" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="urlDocumento" Member="UrlDocumento" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="estadoValidacion" Member="EstadoValidacion" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="observacionRechazo" Member="ObservacionRechazo" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="fechaSubida" Member="FechaSubida" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="FK__Documento__idUsu__7D439ABD" Member="Usuario" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="Usuario" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.EntrevistaAdopcion" Member="EntrevistaAdopcions">
+    <Type Name="EntrevistaAdopcion">
+      <Column Name="idEntrevista" Member="IdEntrevista" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idSolicitud" Member="IdSolicitud" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="observacionesEtologo" Member="ObservacionesEtologo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="resultadoEntrevista" Member="ResultadoEntrevista" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="fecha" Member="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="FK__Entrevist__idSol__00200768" Member="SolicitudAdopcion" ThisKey="IdSolicitud" OtherKey="IdSolicitud" Type="SolicitudAdopcion" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.EstadoMascota" Member="EstadoMascotas">
+    <Type Name="EstadoMascota">
+      <Column Name="idEstado" Member="IdEstado" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Member="Nombre" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Association Name="FK__Mascota__idEstad__778AC167" Member="Mascotas" ThisKey="IdEstado" OtherKey="IdEstado" Type="Mascota" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FichaTecnica" Member="FichaTecnicas">
+    <Type Name="FichaTecnica">
+      <Column Name="idFicha" Member="IdFicha" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idMascota" Member="IdMascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="edadAproximada" Member="EdadAproximada" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="color" Member="Color" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="peso" Member="Peso" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="estadoSaludGeneral" Member="EstadoSaludGeneral" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="constantesFisiologicas" Member="ConstantesFisiologicas" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="esterilizado" Member="Esterilizado" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="FK__FichaTecn__idMas__797309D9" Member="Mascota" ThisKey="IdMascota" OtherKey="IdMascota" Type="Mascota" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HistorialClinico" Member="HistorialClinicos">
+    <Type Name="HistorialClinico">
+      <Column Name="idHistorial" Member="IdHistorial" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idMascota" Member="IdMascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="tipoEvento" Member="TipoEvento" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="descripcion" Member="Descripcion" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="veterinario" Member="Veterinario" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="fechaRealizada" Member="FechaRealizada" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="FK__Historial__idMas__7B5B524B" Member="Mascota" ThisKey="IdMascota" OtherKey="IdMascota" Type="Mascota" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Mascota" Member="Mascotas">
+    <Type Name="Mascota">
+      <Column Name="idMascota" Member="IdMascota" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Member="Nombre" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="especie" Member="Especie" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="raza" Member="Raza" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="sexo" Member="Sexo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="procedencia" Member="Procedencia" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nombreResponsableEntrega" Member="NombreResponsableEntrega" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="sectorHallazgo" Member="SectorHallazgo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="callePrincipalHallazgo" Member="CallePrincipalHallazgo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="calleSecundariaHallazgo" Member="CalleSecundariaHallazgo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="referenciaHallazgo" Member="ReferenciaHallazgo" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="fechaIngreso" Member="FechaIngreso" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="esCasoSensible" Member="EsCasoSensible" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="idEstado" Member="IdEstado" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="FK__AgendaSan__idMas__7A672E12" Member="AgendaSanitarias" ThisKey="IdMascota" OtherKey="IdMascota" Type="AgendaSanitaria" DeleteRule="NO ACTION" />
+      <Association Name="FK__FichaTecn__idMas__797309D9" Member="FichaTecnica" ThisKey="IdMascota" OtherKey="IdMascota" Type="FichaTecnica" Cardinality="One" DeleteRule="NO ACTION" />
+      <Association Name="FK__Historial__idMas__7B5B524B" Member="HistorialClinicos" ThisKey="IdMascota" OtherKey="IdMascota" Type="HistorialClinico" DeleteRule="NO ACTION" />
+      <Association Name="FK__Mascota__idEstad__778AC167" Member="EstadoMascota" ThisKey="IdEstado" OtherKey="IdEstado" Type="EstadoMascota" IsForeignKey="true" />
+      <Association Name="FK__MascotaMu__idMas__787EE5A0" Member="MascotaMultimedias" ThisKey="IdMascota" OtherKey="IdMascota" Type="MascotaMultimedia" DeleteRule="NO ACTION" />
+      <Association Name="FK__ReporteMa__idMas__03F0984C" Member="ReporteMascotaPerdidas" ThisKey="IdMascota" OtherKey="IdMascota" Type="ReporteMascotaPerdida" DeleteRule="NO ACTION" />
+      <Association Name="FK__Solicitud__idMas__7E37BEF6" Member="SolicitudAdopcions" ThisKey="IdMascota" OtherKey="IdMascota" Type="SolicitudAdopcion" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MascotaMultimedia" Member="MascotaMultimedias">
+    <Type Name="MascotaMultimedia">
+      <Column Name="idMedia" Member="IdMedia" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idMascota" Member="IdMascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="urlArchivo" Member="UrlArchivo" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="tipoArchivo" Member="TipoArchivo" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="formato" Member="Formato" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="esPrincipal" Member="EsPrincipal" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="fechaSubida" Member="FechaSubida" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="FK__MascotaMu__idMas__787EE5A0" Member="Mascota" ThisKey="IdMascota" OtherKey="IdMascota" Type="Mascota" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Menu" Member="Menus">
+    <Type Name="Menu">
+      <Column Name="IdMenu" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Url" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Icono" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Orden" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="IdMenuPadre" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="FK_Menu_MenuPadre" Member="IdMenuPadreMenu" ThisKey="IdMenuPadre" OtherKey="IdMenu" Type="Menu" IsForeignKey="true" />
+      <Association Name="FK_Menu_MenuPadre" Member="IdMenuMenus" ThisKey="IdMenu" OtherKey="IdMenuPadre" Type="Menu" DeleteRule="NO ACTION" />
+      <Association Name="FK_RolMenu_Menu" Member="RolMenus" ThisKey="IdMenu" OtherKey="IdMenu" Type="RolMenu" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PerfilAdoptante" Member="PerfilAdoptantes">
+    <Type Name="PerfilAdoptante">
+      <Column Name="idPerfil" Member="IdPerfil" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idUsuario" Member="IdUsuario" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="fechaNacimiento" Member="FechaNacimiento" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="sectorDomicilio" Member="SectorDomicilio" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="callePrincipal" Member="CallePrincipal" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="calleSecundaria" Member="CalleSecundaria" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="numeroCasa" Member="NumeroCasa" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="referenciaUbicacion" Member="ReferenciaUbicacion" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="telefonoContacto" Member="TelefonoContacto" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ocupacion" Member="Ocupacion" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="lugarTrabajo" Member="LugarTrabajo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ingresosMensuales" Member="IngresosMensuales" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="composicionFamiliar" Member="ComposicionFamiliar" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="tieneOtrasMascotas" Member="TieneOtrasMascotas" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="FK__PerfilAdo__idUsu__7C4F7684" Member="Usuario" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="Usuario" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ReporteMascotaPerdida" Member="ReporteMascotaPerdidas">
+    <Type Name="ReporteMascotaPerdida">
+      <Column Name="idReporte" Member="IdReporte" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idUsuario" Member="IdUsuario" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="idMascota" Member="IdMascota" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="nombreContacto" Member="NombreContacto" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="telefonoContacto" Member="TelefonoContacto" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="correoContacto" Member="CorreoContacto" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="nombreMascota" Member="NombreMascota" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="descripcionHechos" Member="DescripcionHechos" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="fechaPerdida" Member="FechaPerdida" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="sectorPerdida" Member="SectorPerdida" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="callePrincipalPerdida" Member="CallePrincipalPerdida" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="calleSecundariaPerdida" Member="CalleSecundariaPerdida" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="referenciaPerdida" Member="ReferenciaPerdida" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="estadoReporte" Member="EstadoReporte" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="fechaReporte" Member="FechaReporte" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="FK__ReporteMa__idMas__03F0984C" Member="Mascota" ThisKey="IdMascota" OtherKey="IdMascota" Type="Mascota" IsForeignKey="true" />
+      <Association Name="FK__ReporteMa__idUsu__04E4BC85" Member="Usuario" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="Usuario" IsForeignKey="true" />
+      <Association Name="FK__ReporteMu__idRep__05D8E0BE" Member="ReporteMultimedias" ThisKey="IdReporte" OtherKey="IdReporte" Type="ReporteMultimedia" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ReporteMultimedia" Member="ReporteMultimedias">
+    <Type Name="ReporteMultimedia">
+      <Column Name="idMediaReporte" Member="IdMediaReporte" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idReporte" Member="IdReporte" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="urlArchivo" Member="UrlArchivo" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="tipoArchivo" Member="TipoArchivo" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="fechaSubida" Member="FechaSubida" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="FK__ReporteMu__idRep__05D8E0BE" Member="ReporteMascotaPerdida" ThisKey="IdReporte" OtherKey="IdReporte" Type="ReporteMascotaPerdida" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Rol" Member="Rols">
+    <Type Name="Rol">
+      <Column Name="idRol" Member="IdRol" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Member="Nombre" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="FK__UsuarioRo__idRol__75A278F5" Member="UsuarioRols" ThisKey="IdRol" OtherKey="IdRol" Type="UsuarioRol" DeleteRule="NO ACTION" />
+      <Association Name="FK_RolMenu_Rol" Member="RolMenus" ThisKey="IdRol" OtherKey="IdRol" Type="RolMenu" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.RolMenu" Member="RolMenus">
+    <Type Name="RolMenu">
+      <Column Name="IdRolMenu" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="IdRol" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IdMenu" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="FK_RolMenu_Menu" Member="Menu" ThisKey="IdMenu" OtherKey="IdMenu" Type="Menu" IsForeignKey="true" />
+      <Association Name="FK_RolMenu_Rol" Member="Rol" ThisKey="IdRol" OtherKey="IdRol" Type="Rol" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Seguimiento" Member="Seguimientos">
+    <Type Name="Seguimiento">
+      <Column Name="idSeguimiento" Member="IdSeguimiento" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idAdopcion" Member="IdAdopcion" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="fechaProgramada" Member="FechaProgramada" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="fechaRealizada" Member="FechaRealizada" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="tipoSeguimiento" Member="TipoSeguimiento" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="observacionTutor" Member="ObservacionTutor" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="observacionInspector" Member="ObservacionInspector" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="estadoCondicion" Member="EstadoCondicion" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="FK__Seguimien__idAdo__02084FDA" Member="AdopcionFinal" ThisKey="IdAdopcion" OtherKey="IdAdopcion" Type="AdopcionFinal" IsForeignKey="true" />
+      <Association Name="FK__Seguimien__idSeg__02FC7413" Member="SeguimientoMultimedias" ThisKey="IdSeguimiento" OtherKey="IdSeguimiento" Type="SeguimientoMultimedia" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SeguimientoMultimedia" Member="SeguimientoMultimedias">
+    <Type Name="SeguimientoMultimedia">
+      <Column Name="idMediaSeguimiento" Member="IdMediaSeguimiento" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idSeguimiento" Member="IdSeguimiento" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="urlArchivo" Member="UrlArchivo" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="tipoArchivo" Member="TipoArchivo" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="cargadoPor" Member="CargadoPor" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="fechaSubida" Member="FechaSubida" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="FK__Seguimien__idSeg__02FC7413" Member="Seguimiento" ThisKey="IdSeguimiento" OtherKey="IdSeguimiento" Type="Seguimiento" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SolicitudAdopcion" Member="SolicitudAdopcions">
+    <Type Name="SolicitudAdopcion">
+      <Column Name="idSolicitud" Member="IdSolicitud" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idMascota" Member="IdMascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="idUsuario" Member="IdUsuario" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="estadoSolicitud" Member="EstadoSolicitud" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="fechaSolicitud" Member="FechaSolicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="FK__AdopcionF__idSol__01142BA1" Member="AdopcionFinal" ThisKey="IdSolicitud" OtherKey="IdSolicitud" Type="AdopcionFinal" Cardinality="One" DeleteRule="NO ACTION" />
+      <Association Name="FK__Entrevist__idSol__00200768" Member="EntrevistaAdopcions" ThisKey="IdSolicitud" OtherKey="IdSolicitud" Type="EntrevistaAdopcion" DeleteRule="NO ACTION" />
+      <Association Name="FK__Solicitud__idMas__7E37BEF6" Member="Mascota" ThisKey="IdMascota" OtherKey="IdMascota" Type="Mascota" IsForeignKey="true" />
+      <Association Name="FK__Solicitud__idUsu__7F2BE32F" Member="Usuario" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="Usuario" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Usuario" Member="Usuarios">
+    <Type Name="Usuario">
+      <Column Name="idUsuario" Member="IdUsuario" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Member="Nombre" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="apellido" Member="Apellido" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="correo" Member="Correo" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="contrasena" Member="Contrasena" Type="System.Data.Linq.Binary" DbType="VarBinary(256) NOT NULL" CanBeNull="false" />
+      <Column Name="activo" Member="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="intentosFallidos" Member="IntentosFallidos" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="bloqueadoHasta" Member="BloqueadoHasta" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="tokenRecuperacion" Member="TokenRecuperacion" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="token2FA" Member="Token2FA" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="expiracionToken" Member="ExpiracionToken" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="fechaRegistro" Member="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="fotoPerfil" Member="FotoPerfil" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Association Name="FK__Auditoria__idUsu__76969D2E" Member="Auditorias" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="Auditoria" DeleteRule="NO ACTION" />
+      <Association Name="FK__Documento__idUsu__7D439ABD" Member="DocumentoAdoptantes" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="DocumentoAdoptante" DeleteRule="NO ACTION" />
+      <Association Name="FK__PerfilAdo__idUsu__7C4F7684" Member="PerfilAdoptante" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="PerfilAdoptante" Cardinality="One" DeleteRule="NO ACTION" />
+      <Association Name="FK__ReporteMa__idUsu__04E4BC85" Member="ReporteMascotaPerdidas" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="ReporteMascotaPerdida" DeleteRule="NO ACTION" />
+      <Association Name="FK__Solicitud__idUsu__7F2BE32F" Member="SolicitudAdopcions" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="SolicitudAdopcion" DeleteRule="NO ACTION" />
+      <Association Name="FK__UsuarioRo__idUsu__74AE54BC" Member="UsuarioRols" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="UsuarioRol" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UsuarioRol" Member="UsuarioRols">
+    <Type Name="UsuarioRol">
+      <Column Name="idUsuario" Member="IdUsuario" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="idRol" Member="IdRol" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="FK__UsuarioRo__idRol__75A278F5" Member="Rol" ThisKey="IdRol" OtherKey="IdRol" Type="Rol" IsForeignKey="true" />
+      <Association Name="FK__UsuarioRo__idUsu__74AE54BC" Member="Usuario" ThisKey="IdUsuario" OtherKey="IdUsuario" Type="Usuario" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>
