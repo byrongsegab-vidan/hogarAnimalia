@@ -125,6 +125,7 @@
     <Content Include="Presentacion\Adoptante.aspx" />
     <Content Include="Presentacion\Default.aspx" />
     <Content Include="Presentacion\Login.aspx" />
+    <Content Include="Presentacion\Mantenimiento\MascotaMantenimiento.aspx" />
     <Content Include="Presentacion\Mantenimiento\MenuMantenimiento.aspx" />
     <Content Include="Presentacion\Mantenimiento\RolMantenimiento.aspx" />
     <Content Include="Presentacion\Mantenimiento\RolMenuMantenimiento.aspx" />
@@ -176,15 +177,29 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Datos\Conexion.cs" />
+    <Compile Include="Datos\AdopcionFinalDAO.cs" />
+    <Compile Include="Datos\AgendaSanitariaDAO.cs" />
+    <Compile Include="Datos\AuditoriaDAO.cs" />
     <Compile Include="Datos\EstadoMascotaDAO.cs" />
+    <Compile Include="Datos\EntrevistaAdopcionDAO.cs" />
+    <Compile Include="Datos\FichaTecnicaDAO.cs" />
+    <Compile Include="Datos\HistorialClinicoDAO.cs" />
+    <Compile Include="Datos\MascotaDAO.cs" />
+    <Compile Include="Datos\MascotaMultimediaDAO.cs" />
     <Compile Include="Datos\MenuDAO.cs" />
     <Compile Include="Datos\DataClasses.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>DataClasses.dbml</DependentUpon>
     </Compile>
+    <Compile Include="Datos\ReporteMascotaPerdidaDAO.cs" />
+    <Compile Include="Datos\ReporteMultimediaDAO.cs" />
     <Compile Include="Datos\RolDAO.cs" />
+    <Compile Include="Datos\SeguimientoDAO.cs" />
+    <Compile Include="Datos\SeguimientoMultimediaDAO.cs" />
+    <Compile Include="Datos\SolicitudAdopcionDAO.cs" />
     <Compile Include="Datos\UsuarioDAO.cs" />
+    <Compile Include="Datos\DocumentoAdoptanteDAO.cs" />
     <Compile Include="MasterPages\Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -192,15 +207,44 @@
     <Compile Include="MasterPages\Site.Master.designer.cs">
       <DependentUpon>Site.Master</DependentUpon>
     </Compile>
+    <Compile Include="Negocio\AdopcionFinal.cs" />
+    <Compile Include="Negocio\AdopcionFinalBO.cs" />
+    <Compile Include="Negocio\Auditoria.cs" />
+    <Compile Include="Negocio\AuditoriaBO.cs" />
+    <Compile Include="Negocio\DocumentoAdoptante.cs" />
+    <Compile Include="Negocio\DocumentoAdoptanteBO.cs" />
     <Compile Include="Negocio\EmailServiceBO.cs" />
+    <Compile Include="Negocio\EntrevistaAdopcion.cs" />
+    <Compile Include="Negocio\EntrevistaAdopcionBO.cs" />
+    <Compile Include="Negocio\AgendaSanitaria.cs" />
+    <Compile Include="Negocio\AgendaSanitariaBO.cs" />
     <Compile Include="Negocio\EstadoMascota.cs" />
+    <Compile Include="Negocio\EstadoMascotaBO.cs" />
+    <Compile Include="Negocio\FichaTecnica.cs" />
+    <Compile Include="Negocio\FichaTecnicaBO.cs" />
+    <Compile Include="Negocio\HistorialClinico.cs" />
+    <Compile Include="Negocio\HistorialClinicoBO.cs" />
+    <Compile Include="Negocio\Mascota.cs" />
+    <Compile Include="Negocio\MascotaBO.cs" />
+    <Compile Include="Negocio\MascotaMultimedia.cs" />
+    <Compile Include="Negocio\MascotaMultimediaBO.cs" />
     <Compile Include="Negocio\PerfilAdoptante.cs" />
+    <Compile Include="Negocio\ReporteMultimedia.cs" />
+    <Compile Include="Negocio\ReporteMultimediaBO.cs" />
     <Compile Include="Negocio\Menu.cs" />
     <Compile Include="Negocio\MenuBO.cs" />
     <Compile Include="Negocio\RecuperarPasswordBO.cs" />
+    <Compile Include="Negocio\ReporteMascotaPerdida.cs" />
+    <Compile Include="Negocio\ReporteMascotaPerdidaBO.cs" />
     <Compile Include="Negocio\Rol.cs" />
     <Compile Include="Negocio\RolBO.cs" />
+    <Compile Include="Negocio\Seguimiento.cs" />
+    <Compile Include="Negocio\SeguimientoBO.cs" />
+    <Compile Include="Negocio\SeguimientoMultimedia.cs" />
+    <Compile Include="Negocio\SeguimientoMultimediaBO.cs" />
     <Compile Include="Negocio\SeguridadBO.cs" />
+    <Compile Include="Negocio\SolicitudAdopcion.cs" />
+    <Compile Include="Negocio\SolicitudAdopcionBO.cs" />
     <Compile Include="Negocio\ValidacionesBO.cs" />
     <Compile Include="Negocio\Usuario.cs" />
     <Compile Include="Negocio\UsuarioBO.cs" />
@@ -224,6 +268,13 @@
     </Compile>
     <Compile Include="Presentacion\Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\Mantenimiento\MascotaMantenimiento.aspx.cs">
+      <DependentUpon>MascotaMantenimiento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\Mantenimiento\MascotaMantenimiento.aspx.designer.cs">
+      <DependentUpon>MascotaMantenimiento.aspx</DependentUpon>
     </Compile>
     <Compile Include="Presentacion\Mantenimiento\MenuMantenimiento.aspx.cs">
       <DependentUpon>MenuMantenimiento.aspx</DependentUpon>
